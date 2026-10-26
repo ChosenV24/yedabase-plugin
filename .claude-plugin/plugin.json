@@ -1,0 +1,30 @@
+{
+  "name": "yedabase",
+  "displayName": "YedaBase",
+  "version": "1.0.0",
+  "description": "Investor research and outreach on 15,000+ family offices, VCs, funds of funds, permanent-capital firms and RIAs through the YedaBase MCP. Seven playbooks (Start, Match & Enrich, Investor Shortlist, Investor Research, Way In, Reach Out, Pipeline) run in your own Claude, and you approve every action.",
+  "author": {
+    "name": "YedaBase",
+    "email": "t@yedabase.com",
+    "url": "https://yedabase.com"
+  },
+  "homepage": "https://yedabase.com",
+  "repository": "https://github.com/ChosenV24/yedabase-plugin",
+  "keywords": [
+    "investors",
+    "family-offices",
+    "venture-capital",
+    "funds-of-funds",
+    "ria",
+    "fundraising",
+    "investor-research",
+    "outreach",
+    "mcp",
+    "yedabase"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://yedabase.com/help",
+  "supportUrl": "https://yedabase.com/help",
+  "privacyPolicyUrl": "https://yedabase.com/privacy",
+  "termsOfServiceUrl": "https://yedabase.com/legal/terms"
+}

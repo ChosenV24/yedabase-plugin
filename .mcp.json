@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "yedabase": {
+      "type": "http",
+      "url": "https://yedabase.com/mcp"
+    }
+  }
+}
