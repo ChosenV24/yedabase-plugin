@@ -7,7 +7,7 @@ description: "Way In. The best path to connect with this firm. Use when a YedaBa
 
 The best path to connect with this firm. Warm intro first, always.
 
-Canonical copy: `get_playbook "yb-way-in"`. Call it at the start and follow the server copy if it differs from this one. The script below is also bundled in this skill's `scripts/` folder (`match_connections.py`), identical to the code block; copy it to the client's YedaBase folder or run by path instead of pasting.
+Canonical copy: `get_playbook "yb-way-in"`. Call it at the start and follow the server copy if it differs from this one. When a step needs the script, save the code block below as `match_connections.py` in the client's YedaBase working folder and run it from there.
 
 ## Where this runs
 
@@ -80,7 +80,6 @@ The client exports their own connections: LinkedIn > Settings > Data privacy > G
 `matches.csv` has one row per connection and firm: connection, company, position, url, matched_firm, matched_on ("is a named decision-maker" or "works at the firm"). A name that matches a decision-maker but lists another company is left out: blank beats a guess.
 
 ```python
-#!/usr/bin/env python3
 """Match your LinkedIn Connections export against the firms of a YedaBase Way In run.
 
 Usage: python match_connections.py Connections.csv firms.json [matches.csv]

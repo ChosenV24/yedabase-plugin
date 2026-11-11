@@ -7,7 +7,7 @@ description: "Match & Enrich. Match and enrich your investor data. Use when a Ye
 
 Match and enrich your investor data. Bulk only, under an hour, every client.
 
-Canonical copy: `get_playbook "yb-match-enrich"`. Call it at the start and follow the server copy if it differs from this one. The scripts below are also bundled in this skill's `scripts/` folder (`normalize_and_hash.py`, `match_index.py`, `merge_export.py`, `audit_rows.py`, `adv_match.py`, `fit_label.py`, `apply_fixes.py`), identical to the code blocks; copy them to the client's YedaBase folder or run by path instead of pasting.
+Canonical copy: `get_playbook "yb-match-enrich"`. Call it at the start and follow the server copy if it differs from this one. The scripts are the code blocks below (`normalize_and_hash.py`, `match_index.py`, `merge_export.py`, `audit_rows.py`, `adv_match.py`, `fit_label.py`, `apply_fixes.py`). When a stage needs one, save its code block as a file with that name in the client's YedaBase working folder and run it from there.
 
 ## Where this runs
 
@@ -130,7 +130,6 @@ Standard-library Python 3. Paste into the sandbox as files with these names and 
 
 ### normalize_and_hash.py
 ```python
-#!/usr/bin/env python3
 """Normalise website domains and firm names and hash them (sha256).
 
 Runs on the client's machine. Reads their file, writes a copy with four added
@@ -219,7 +218,6 @@ if __name__ == "__main__":
 
 ### match_index.py
 ```python
-#!/usr/bin/env python3
 """Match the hashed copy against the YedaBase index (stages 1 and 2, and refresh).
 
 Index columns (from get_resource "index" or the yedabase://index resource):
@@ -326,7 +324,6 @@ if __name__ == "__main__":
 
 ### merge_export.py
 ```python
-#!/usr/bin/env python3
 """Stage 4: merge YedaBase export rows (from export_list pages) into the copy.
 
 export_list returns JSON pages {rows: [...], page, total_pages, ...}. Save each
@@ -403,7 +400,6 @@ if __name__ == "__main__":
 
 ### audit_rows.py
 ```python
-#!/usr/bin/env python3
 """Stage 5, structural audit. Local, no network. Standard library only.
 
 Checks every row (unmatched by default, --all for everything):
@@ -515,7 +511,6 @@ if __name__ == "__main__":
 
 ### adv_match.py
 ```python
-#!/usr/bin/env python3
 """Stage 5, SEC Form ADV bulk match. Local, whole file, seconds.
 
 adv-cache-public.csv (get_resource "adv-cache"): crd, sec_number, legal_name,
@@ -595,7 +590,6 @@ if __name__ == "__main__":
 
 ### fit_label.py
 ```python
-#!/usr/bin/env python3
 """Stage 5, fit label. Rules over the row's description, name and domain words.
 
 Labels: family office, fund of funds, permanent capital, RIA / wealth manager,
@@ -666,7 +660,6 @@ if __name__ == "__main__":
 
 ### apply_fixes.py
 ```python
-#!/usr/bin/env python3
 """Stage 6: apply approved fix groups from proposed-fixes.csv to the copy.
 
 Groups are the `type` values: correct (value replaced), merge (duplicate row

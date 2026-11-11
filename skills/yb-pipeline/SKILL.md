@@ -7,7 +7,7 @@ description: "Pipeline. Where every conversation stands. Use when a YedaBase cli
 
 Where every conversation stands. Quiet by default.
 
-Canonical copy: `get_playbook "yb-pipeline"`. Call it at the start and follow the server copy if it differs from this one. The script below is also bundled in this skill's `scripts/` folder (`parse_notes.py`), identical to the code block; copy it to the client's YedaBase folder or run by path instead of pasting.
+Canonical copy: `get_playbook "yb-pipeline"`. Call it at the start and follow the server copy if it differs from this one. When a step needs the script, save the code block below as `parse_notes.py` in the client's YedaBase working folder and run it from there.
 
 ## Where this runs
 
@@ -66,7 +66,6 @@ Reports only what the client chose to track. Never adds reminders. Never reads m
 
 ### parse_notes.py
 ```python
-#!/usr/bin/env python3
 """Parse YedaBase firm notes into a board. Input: notes.json saved from my_notes
 (list of {firm_id, firm_name, text, created_at, author}). Lines in the shape
   [YB] <skill> | <YYYY-MM-DD> | status=<v> | next=<v> | due=<v> | owner=<v> | path=<v> | <free>

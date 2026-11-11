@@ -9,15 +9,14 @@ YedaBase is an investor database of family offices, venture capital firms, funds
 | Part | What it does |
 |---|---|
 | `.mcp.json` | Connects the YedaBase MCP server at https://yedabase.com/mcp. You sign in to YedaBase over OAuth on first use. |
-| `hooks/hooks.json` | On session start, prints `context/agent-context.md` (the agent's routing lines) so the first message reaches the right skill. |
 | `skills/yedabase-agent` | The front door. Triggers on "Hi YedaBase", "hi YB", "where were we", "what should I do today" and investor questions. Calls `yb_hello`, greets, routes to one playbook. Full rules in `references/agent-rules.md`. |
 | `skills/yb-start` | Start. Set up YedaBase for your team in one conversation. |
-| `skills/yb-match-enrich` | Match & Enrich. Match and enrich your own investor list on your machine (seven bundled scripts). |
-| `skills/yb-shortlist` | Investor Shortlist. Find the investors for this deal (one bundled script for your own copy). |
+| `skills/yb-match-enrich` | Match & Enrich. Match and enrich your own investor list on your machine (seven Python scripts, shown in the playbook). |
+| `skills/yb-shortlist` | Investor Shortlist. Find the investors for this deal (one Python script for your own copy, shown in the playbook). |
 | `skills/yb-research` | Investor Research. Where this firm is now; meeting prep. |
-| `skills/yb-way-in` | Way In. The best path to connect with this firm (bundled `match_connections.py` for your own Connections export). |
+| `skills/yb-way-in` | Way In. The best path to connect with this firm (`match_connections.py`, shown in the playbook, for your own Connections export). |
 | `skills/yb-reach-out` | Reach Out. Messages and follow-ups in your voice. |
-| `skills/yb-pipeline` | Pipeline. Where every conversation stands (bundled `parse_notes.py`). |
+| `skills/yb-pipeline` | Pipeline. Where every conversation stands (`parse_notes.py`, shown in the playbook). |
 
 Each skill is the current YedaBase playbook. The server keeps the canonical copy (`get_playbook`), and the skills follow it if it is newer.
 
@@ -35,8 +34,8 @@ The agent introduces itself, explains what is about to happen, and offers one ne
 ## What this plugin runs, sends and fetches
 
 - **One server.** The plugin connects only to the YedaBase MCP server at https://yedabase.com/mcp, over OAuth. It declares no other server and holds no keys or secrets.
-- **One hook.** The session-start hook prints one bundled text file (`context/agent-context.md`) and does nothing else.
-- **Python scripts.** The scripts under `skills/*/scripts/` use the Python standard library only. They run only when a playbook needs them and you agree, they read and write only files in the YedaBase folder you choose, and they make no network calls.
+- **No hooks.** The plugin has no hooks and runs nothing when a session starts.
+- **No bundled script files.** The plugin contains only Markdown, JSON and an image. The Python code the Match & Enrich, Investor Shortlist, Way In and Pipeline playbooks use is shown inside those playbooks. It uses the Python standard library only, runs only when a playbook needs it and you agree, reads and writes only files in the YedaBase folder you choose, and makes no network calls.
 - **Your own connectors.** If you have connected your own mail or calendar in Claude, the playbooks use them only with your approval for each action.
 - **Email.** Email is sent only from your own mailbox and only when you say yes to that message, at most 15 a day.
 - **LinkedIn.** The plugin never opens LinkedIn and never automates any website. LinkedIn messages are drafted for you to send yourself. Mutual connections come only from names you type or from your own LinkedIn Connections export, matched on your machine.
@@ -56,7 +55,7 @@ Plan details: https://yedabase.com/plans
 ## Requirements
 
 - A YedaBase account (preview or full access).
-- Python 3.8 or later for the Match & Enrich, Shortlist (your own copy), Way In (Connections export) and Pipeline scripts. Standard library only.
+- Python 3.8 or later for the Match & Enrich, Shortlist (your own copy), Way In (Connections export) and Pipeline playbooks' Python code. Standard library only.
 
 ## Links
 

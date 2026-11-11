@@ -1,7 +1,7 @@
 {
   "name": "yedabase",
   "displayName": "YedaBase",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Investor research and outreach on 15,000+ family offices, VCs, funds of funds, permanent-capital firms and RIAs through the YedaBase MCP. Seven playbooks (Start, Match & Enrich, Investor Shortlist, Investor Research, Way In, Reach Out, Pipeline) run in your own Claude, and you approve every action.",
   "author": {
     "name": "YedaBase",

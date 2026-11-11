@@ -7,7 +7,7 @@ description: "Investor Shortlist. Find the investors for this deal. Use when a Y
 
 Find the investors for this deal.
 
-Canonical copy: `get_playbook "yb-shortlist"`. Call it at the start and follow the server copy if it differs from this one. The script below is also bundled in this skill's `scripts/` folder (`filter_copy.py`), identical to the code block; copy it to the client's YedaBase folder or run by path instead of pasting.
+Canonical copy: `get_playbook "yb-shortlist"`. Call it at the start and follow the server copy if it differs from this one. When a step needs the script, save the code block below as `filter_copy.py` in the client's YedaBase working folder and run it from there.
 
 ## Where this runs
 
@@ -55,7 +55,6 @@ Never invent a firm. No score without a reason. The shortlist never exceeds what
 
 ### filter_copy.py
 ```python
-#!/usr/bin/env python3
 """Run the shortlist filters on the client's Match & Enrich copy (source "mine").
 
 Matched rows use the YedaBase columns in the copy (prefixed "YB ") and
