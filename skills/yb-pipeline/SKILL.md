@@ -30,7 +30,7 @@ Firm notes in the `[YB]` grammar (written by Shortlist, Research, Way In, Reach 
 - One-line mode: "anything I need to do today?" answered in one sentence.
 - Status ("show the board"): one table per list: firm, path, last action and date, next action and date, owner. Stale rows (no action in 14 days, no date set) first. Filter: mine, everyone, by owner.
 - Due: only items with a date the client set: follow-up touches, revisit dates, connector reminders they accepted, events ("3 firms on your list at <event> in 14 days, 2 not yet messaged").
-- Changed: new data on list firms since the last release (index `data_version` compared with what notes recorded), firms archived from YedaBase, new upcoming events on list firms. One line about Match & Enrich refresh if a copy is older than the index as-of date; said once per session.
+- Changed: new data on list firms since the last release (index `data_version` compared with what notes recorded), firms archived from YedaBase, new upcoming events on list firms. For firms on the client's lists, also a Latest decision-maker change, a new Latest fund or a new Last investment dated after the last note on the firm, one line each with the date and its link. One line about Match & Enrich refresh if a copy is older than the index as-of date; said once per session.
 - Reply capture: the client pastes a reply; status updated; next step offered through Reach Out.
 - Snooze: "push <firm> a week" or "to <date>": the due date moves, one note line.
 - Mark passed: archives the firm from the list with a reason line; it never comes back as stale.

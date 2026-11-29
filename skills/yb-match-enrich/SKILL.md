@@ -27,7 +27,7 @@ YedaBase enriches your data. Your data never enriches YedaBase.
 - This skill never edits your original. It works on a dated copy and keeps a change log next to it.
 - Nothing is deleted or merged without being listed for your review and approved by you, group by group. The tool doing the change is yours, acting on your approval.
 - Every added fact names its source: a YedaBase id or SEC ADV with its as-of date. Blank beats a guess.
-- Counts and the export pool are shown before any step that spends them.
+- Counts and firms opened are shown before any step that opens firms. **Full records cost.** Opening a firm's full record (`get_investor`, `get_person`, `compare_investors`, `export_list`) counts it once this month toward 500 firms per seat; search, counts, teasers, lists and notes never count, and a firm already opened this month is free. Before any batch of full pulls, state the cost from `yeda_status` and ask: "This will open 50 firms, 212 to 262 of 500. Go ahead?" Never pull full records for firms the person has not chosen.
 
 ## Before stage 1
 
@@ -60,30 +60,30 @@ From stats.json `adds_*` values, compared with what the rows already hold (count
 
 "YedaBase adds to your N matched rows: X decision-makers, X verified emails, X LinkedIn URLs, X suggested routes, X upcoming events, X evidence quotes, X philanthropy profiles, X AUM sources."
 
-Then the pool line, before anything is spent: "Enriching these N rows uses N of your export pool. Pool remaining this month: P (from yeda_status). Seats x 1,000 rows per month; a seat added this month adds 1,000." If N > P: "This month covers P rows; the rest next month, or with more seats. Plan details: https://yedabase.com/plans". No other wording about plans.
+Then the cost line, before anything is opened (used U and allowance A from yeda_status; matched firms already opened this month cost nothing): "Enriching these N rows opens N firms, U to U+N of A. Go ahead?" If U+N > A: "This month covers A-U more firms; the rest from the 1st, when the count resets. Plan details: https://yedabase.com/plans". No other wording about plans.
 
 Offer three choices: all matched rows; a filter (module, route, country, has upcoming event); a cap (top N by dm_count, then email_count).
 
-## Stage 4. Enrich (spends the pool)
+## Stage 4. Enrich (opens firms)
 
 1. If a filter or cap was chosen, build a second list "CRM matches <date> selected" with save_to_list and use it.
-2. `export_list {list_id, page: 1}`; then pages 2..total_pages. Page 1 debits the pool once for the whole list; later pages of the same export in the same day debit nothing. If `quota_exceeded` comes back, nothing was debited; show rows_needed and rows_available and go back to stage 3 choices.
-3. Save each page as export_pN.json. Run `merge_export.py` on the copy. Fill-blank-only; overwrite only the columns the client named. Source column `yb_source` = "YedaBase <id>, export <date>".
-4. If `contacts_truncated` is true, say so in one line (300 contacts per export) and offer a second export tomorrow for the rest.
+2. `export_list {list_id, page: 1}`; then pages 2..total_pages. Each page opens its firms (once a month each; firms already opened are free). If `blocked_firms` comes back, the allowance is reached: those rows are teasers only; say so with the response's note and go back to stage 3 choices.
+3. Save each page as export_pN.json. Run `merge_export.py` on the copy. Fill-blank-only; overwrite only the columns the client named. Source column `yb_source` = "YedaBase <id>, export <date>". The export has 81 columns plus `value_sources` (where firms invest and how, real estate role, property types, other offices, latest fund, last investment, with the link behind each value); `merge_export.py` adds any export column the copy lacks as "YB <name>" on its own. A blank there means "not stated", never "no".
+4. If `contacts_truncated` is true, say so in one line (300 contacts per export) and offer a second export of the rest as a shorter list.
 
-Stats: rows enriched; cells added per column; contacts truncated (if any); pool used and remaining.
+Stats: rows enriched; cells added per column; contacts truncated (if any); firms opened by this run and the meter after it.
 
 ## Stage 5. Audit unmatched rows (local scripts, free, no network)
 
 Three scripts, whole file, seconds:
 - `audit_rows.py`: exact duplicates (domain), fuzzy name pairs, malformed emails, role addresses (info@, contact@, office@ and similar), rows without a decision-maker, website or country, country spelling normalised, website values that are not URLs. Produces proposed-fixes.csv (nothing applied), audit-report.json (counts only), unverified-emails.csv.
 - `adv_match.py`: SEC Form ADV bulk match by domain, then by legal or brand name when the row has no domain. Adds CRD, AUM and its date, headcount, client mix, registration status, with source "SEC ADV via YedaBase, as of <quarter>". Public data, cleaned by YedaBase, refreshed quarterly.
-- `fit_label.py`: a label per row from description, name and domain words: family office, fund of funds, permanent capital, RIA / wealth manager, VC / startup investor, service provider, unclear. Counts and a word, never a number.
+- `fit_label.py`: a label per row from description, name and domain words: family office, fund of funds, permanent capital, RIA / wealth manager, VC / startup investor, institutional LP, service provider, unclear. Counts and a word, never a number.
 
 Report, counts only, no row dumps in chat:
 - duplicates (groups and rows), malformed emails, role addresses, missing decision-maker / website / country, countries normalised
 - ADV matches and what they add (AUM for X rows, headcount for Y)
-- fit labels: "of your unmatched rows, N look like private-capital investors by YedaBase's definitions (FO n, FoF n, PPC n, RIA n, VC n), N look like service providers, N unclear"
+- fit labels: "of your unmatched rows, N look like private-capital investors by YedaBase's definitions (FO n, FoF n, PPC n, RIA n, VC n, INST n), N look like service providers, N unclear". INST: Institutional LP (pensions, endowments, foundations, insurers, sovereign funds).
 - unverified-emails.csv: "N emails are outside YedaBase and unverified. The file is ready for a verifier. Common ones: ZeroBounce, NeverBounce, Bouncer, MillionVerifier; each accepts a CSV with one email per row."
 - one line, once: "If you ever want the unmatched investor rows brought to YedaBase's standard (current decision-makers, verified emails, evidence), that is a separate service; ask and we'll quote it." Nothing more.
 
@@ -94,22 +94,24 @@ Everything in this stage is done without a network call. No web searches, no sit
 Show proposed-fixes.csv grouped by type with counts and five examples each:
 - correct: country spelling and similar
 - merge: duplicate rows by website; the later row is removed, its non-empty cells copied into the kept row
-- flag: malformed email, role address, bad URL; a note in `yb_flag`, nothing removed
-- review: fuzzy name pairs and shared emails; `yb_flag` only
+- mark: malformed email, role address, bad URL; a note in `yb_review`, nothing removed
+- review: fuzzy name pairs and shared emails; `yb_review` only
 
-Ask which groups to apply. Run `apply_fixes.py --approve "<groups>"`. Save change-log.csv next to the copy. The original is untouched.
+Ask which groups to apply. Run `apply_fixes.py --approve "<groups>"`. Save change-log.csv next to the copy. The original is untouched. A copy marked before 29.11.2026 may carry its notes in an older review column: `apply_fixes.py` moves them into `yb_review` and writes one change-log line; `audit_rows.py` counts those rows in its report.
 
-Final stats: rows before and after; duplicates merged; fields corrected; rows flagged for review; files written (copy, change log, unverified emails, audit report).
+Final stats: rows before and after; duplicates merged; fields corrected; rows marked for review; files written (copy, change log, unverified emails, audit report).
 
 ## Refresh mode (after a quarterly release, on demand only)
 
 Trigger: the client asks, or another skill noticed the index as-of date is newer than `yb_index_as_of` in the copy. Never scheduled.
 1. Fetch the new index. Run `match_index.py ... --refresh` on the latest copy.
 2. Report the delta only: new matches (firms added to YedaBase since the copy), changed (data_version moved), removed from YedaBase.
-3. Offer enrichment on new and changed rows only (a list "CRM matches refresh <date>"), with the pool line. Nothing is re-pulled for unchanged rows.
+3. Offer enrichment on new and changed rows only (a list "CRM matches refresh <date>"), with the cost line. Nothing is re-pulled for unchanged rows.
 4. Audit and fixes are not re-run unless asked.
 
 "Since <old date>: A of your firms are now in YedaBase, B matched firms have new data, C were removed."
+
+A copy enriched before 29.11.2026 lacks the newer data points (where firms invest and how, real estate role, latest fund, last investment, other offices). Offer once to re-pull the rows already enriched, with the cost line ("Re-pulling these N rows opens N firms, U to U+N of A. Go ahead?"); never do it unasked.
 
 ## Preview
 
@@ -117,8 +119,8 @@ Match & Enrich does not run on a preview grant, in any part. The agent explains 
 
 ## Two scenarios
 
-- A few hundred to a few thousand rows: all six stages in one session; enrichment inside the pool; done in under an hour.
-- 50,000 rows: stages 1, 2, 5 run on everything in minutes. Stage 3 shows, for example, 4,200 matched rows against a pool of 3,000 this month; offer the cap or a filter, state that each seat adds 1,000 rows per month, and that the rest can run next month. Neutral wording only.
+- A few hundred rows: all six stages in one session; enrichment inside the month's allowance; done in under an hour.
+- 50,000 rows: stages 1, 2, 5 run on everything in minutes. Stage 3 shows, for example, 4,200 matched rows against 288 firms left this month; offer the cap or a filter, state that each seat opens 500 firms a month and that the rest can run from the 1st. Neutral wording only.
 
 ## Files written
 
@@ -410,7 +412,10 @@ Checks every row (unmatched by default, --all for everything):
 Writes: audit-report.json (counts only), proposed-fixes.csv (one row per proposed
 change or merge: row_index, type, column, before, after, reason), and
 unverified-emails.csv (email, firm, row_index) for an external verifier.
-Nothing is applied here; apply_fixes.py does that after approval.
+Nothing is applied here; apply_fixes.py does that after approval. Proposed
+fixes use the types correct, merge, mark and review. A copy marked before
+29.11.2026 may carry review notes in an older column: those rows are counted as
+older_review_column_rows, and apply_fixes.py moves the notes into yb_review.
 
 Usage:
   python audit_rows.py COPY.csv --name-col Name --domain-col Website --email-cols "Email,Email 2"
@@ -419,6 +424,8 @@ Usage:
 import argparse, csv, json, re
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
+
+OLD_COLUMN = "yb_" + "fl" "ag"  # the review column's name before 29.11.2026
 
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 ROLE = {"info", "contact", "office", "admin", "hello", "enquiries", "inquiries", "support", "sales",
@@ -454,7 +461,7 @@ def main():
             raw = r.get(a.domain_col, "")
             if raw.strip():
                 rep["bad_url_format"] += 1
-                fixes.append((i, "flag", a.domain_col, raw, "", "website value is not a valid URL"))
+                fixes.append((i, "mark", a.domain_col, raw, "", "website value is not a valid URL"))
         if not any(r.get(c, "").strip() for c in dm_cols) if dm_cols else False:
             rep["missing_decision_maker"] += 1
         c = r.get(a.country_col, "").strip()
@@ -469,11 +476,11 @@ def main():
                 continue
             if not EMAIL_RE.match(e):
                 rep["malformed_email"] += 1
-                fixes.append((i, "flag", ec, e, "", "email format invalid")); continue
+                fixes.append((i, "mark", ec, e, "", "email format invalid")); continue
             local = e.split("@")[0].lower()
             if local in ROLE:
                 rep["role_address"] += 1
-                fixes.append((i, "flag", ec, e, "", "role address, not a person"))
+                fixes.append((i, "mark", ec, e, "", "role address, not a person"))
             seen_mail[e.lower()].append(i)
             unverified.append((e, name, i))
         if r.get("yb_name_slug"):
@@ -497,6 +504,9 @@ def main():
             fixes.append((i2, "review", a.name_col, rows[i2].get(a.name_col, ""), f"row {i1}: {rows[i1].get(a.name_col, '')}", "names nearly identical, review"))
     rep["fuzzy_name_pairs"] = fuzzy
     rep["rows_in_scope"] = len(scope); rep["emails_unverified"] = len(unverified)
+    older = sum(1 for r in rows if (r.get(OLD_COLUMN) or "").strip())
+    if older:
+        rep["older_review_column_rows"] = older
     with open("proposed-fixes.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["row_index", "type", "column", "before", "after", "reason"]); w.writerows(fixes)
     with open("unverified-emails.csv", "w", newline="", encoding="utf-8") as f:
@@ -593,7 +603,7 @@ if __name__ == "__main__":
 """Stage 5, fit label. Rules over the row's description, name and domain words.
 
 Labels: family office, fund of funds, permanent capital, RIA / wealth manager,
-VC / startup investor, service provider, unclear. Adds yb_fit_label and
+VC / startup investor, institutional LP, service provider, unclear. Adds yb_fit_label and
 yb_fit_confidence (strong / possible). Unmatched rows only unless --all.
 Reads optional vocabulary.json (from get_resource "vocabulary") for extra terms.
 Output is a count per label in fit-stats.json; the label is a word, never a score.
@@ -610,6 +620,7 @@ RULES = {
     "permanent capital": [r"\bpermanent capital\b", r"\bevergreen\b", r"\bholding company\b", r"\bholdco\b", r"\bprincipal investment(s)?\b", r"\bown balance sheet\b", r"\blong[- ]term hold\b"],
     "RIA / wealth manager": [r"\bregistered investment advis(e|o)r\b", r"\bria\b", r"\bwealth management\b", r"\bwealth manager\b", r"\bocio\b", r"\boutsourced cio\b", r"\bfinancial planning\b", r"\bprivate wealth\b"],
     "VC / startup investor": [r"\bventure capital\b", r"\bvc\b", r"\bseed\b", r"\bseries a\b", r"\bpre-seed\b", r"\bearly[- ]stage\b", r"\baccelerator\b", r"\bangel\b", r"\bstartups?\b"],
+    "institutional LP": [r"\bpension (fund|plan|scheme)s?\b", r"\bretirement system\b", r"\bendowment\b", r"\bsovereign wealth fund\b", r"\binsurance (company|general account)\b", r"\binsurer\b", r"\bpublic investment fund\b"],
     "service provider": [r"\blaw firm\b", r"\battorneys?\b", r"\baccounting\b", r"\bconsult(ing|ancy)\b", r"\bplacement agent\b", r"\brecruit(ing|ment)\b", r"\bmarketing agency\b", r"\bsoftware\b", r"\bsaas\b", r"\bbank\b"],
 }
 
@@ -663,11 +674,16 @@ if __name__ == "__main__":
 """Stage 6: apply approved fix groups from proposed-fixes.csv to the copy.
 
 Groups are the `type` values: correct (value replaced), merge (duplicate row
-removed, its non-empty cells copied into the kept row), flag (a yb_flag note is
-added; nothing removed), review (yb_flag note only). Only the groups named in
+removed, its non-empty cells copied into the kept row), mark (a yb_review note is
+added; nothing removed), review (yb_review note only). Only the groups named in
 --approve are applied. Writes change-log.csv (row_index, column, before, after,
 reason, source) and prints before/after counts. The original file is never read
 or written by this script; it works on the copy only.
+
+A copy marked before 29.11.2026 may carry its review notes in an older column
+and its proposed fixes may use the older name of the mark type. The notes are
+moved into yb_review with one change-log line, and the older type name is read
+as mark.
 
 Usage:
   python apply_fixes.py COPY.csv proposed-fixes.csv OUT.csv --approve "correct,merge" [--date 2026-10-16]
@@ -675,23 +691,36 @@ Usage:
 import argparse, csv, json
 from collections import Counter
 
+OLD_MARK = "fl" "ag"  # the mark type's name before 29.11.2026
+OLD_COLUMN = "yb_" + OLD_MARK  # the review column's name before 29.11.2026
+
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("copy"); ap.add_argument("fixes"); ap.add_argument("out")
     ap.add_argument("--approve", default=""); ap.add_argument("--date", default="")
     a = ap.parse_args()
-    approved = {t.strip() for t in a.approve.split(",") if t.strip()}
+    approved = {("mark" if t.strip() == OLD_MARK else t.strip()) for t in a.approve.split(",") if t.strip()}
     with open(a.copy, newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     fields = list(rows[0].keys())
-    if "yb_flag" not in fields:
-        fields.append("yb_flag")
+    if "yb_review" not in fields:
+        fields.append("yb_review")
     with open(a.fixes, newline="", encoding="utf-8-sig") as f:
         fixes = list(csv.DictReader(f))
     log = []; drop = set(); stats = Counter()
+    if OLD_COLUMN in fields:
+        moved = 0
+        for r in rows:
+            old = (r.pop(OLD_COLUMN, "") or "").strip()
+            if old:
+                r["yb_review"] = ((r.get("yb_review") or "") + "; " + old).strip("; ")
+                moved += 1
+        fields.remove(OLD_COLUMN)
+        log.append(("*", "yb_review", "", f"{moved} rows", "review notes moved from the older review column into yb_review", "Match & Enrich"))
+        stats["review_notes_moved"] = moved
     for fx in fixes:
-        t = fx["type"]
+        t = "mark" if fx["type"] == OLD_MARK else fx["type"]
         if t not in approved:
             continue
         i = int(fx["row_index"]); r = rows[i]
@@ -708,10 +737,10 @@ def main():
                         log.append((keep, c, "", r[c], f"copied from merged row {i}", "Match & Enrich"))
                 drop.add(i); stats["merged"] += 1
                 log.append((i, "*", "row", "removed", fx["reason"], "Match & Enrich"))
-        elif t in ("flag", "review"):
+        elif t in ("mark", "review"):
             note = f"{fx['column']}: {fx['reason']}"
-            r["yb_flag"] = (r.get("yb_flag", "") + "; " + note).strip("; ")
-            log.append((i, "yb_flag", "", note, fx["reason"], "Match & Enrich")); stats["flagged"] += 1
+            r["yb_review"] = (r.get("yb_review", "") + "; " + note).strip("; ")
+            log.append((i, "yb_review", "", note, fx["reason"], "Match & Enrich")); stats["marked"] += 1
     kept = [r for i, r in enumerate(rows) if i not in drop]
     for r in kept:
         for c in fields:

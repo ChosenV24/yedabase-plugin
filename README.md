@@ -2,7 +2,7 @@
 
 ![YedaBase](assets/icon.png)
 
-YedaBase is an investor database of family offices, venture capital firms, funds of funds, permanent-capital firms and RIAs, each record checked by people, with decision-makers, routes in and recent activity. This plugin connects Claude to the YedaBase MCP server and adds the YedaBase Agent: a router skill and seven playbooks that help you find the right investors for a raise, fund or deal, research them, find a warm way in and write the messages, all in your own Claude.
+YedaBase is an investor database of family offices, venture capital firms, funds of funds, permanent-capital firms, RIAs and institutional LPs (pensions, endowments, foundations, insurers, sovereign funds), each record checked by people, with decision-makers, routes in and recent activity. This plugin connects Claude to the YedaBase MCP server and adds the YedaBase Agent: a router skill and seven playbooks that help you find the right investors for a raise, fund or deal, research them, find a warm way in and write the messages, all in your own Claude.
 
 ## What is inside
 

@@ -21,6 +21,8 @@ Canonical copy: `get_playbook "yb-way-in"`. Call it at the start and follow the 
 
 YedaBase enriches your data. Your data never enriches YedaBase. Mail, calendar and your own files are read on your side, only with your yes in this run. The agent never opens LinkedIn: mutual connections come only from names you type or from your own Connections export, read on your machine. A warm path needs a named person and a real link (met, mailed, mutual, same event, co-investor); "you might know someone" is never written. Nothing is sent. Blank beats a guess.
 
+**Full records cost.** Opening a firm's full record (`get_investor`, `get_person`, `compare_investors`, `export_list`) counts it once this month toward 500 firms per seat; search, counts, teasers, lists and notes never count, and a firm already opened this month is free. Before any batch of full pulls, state the cost from `yeda_status` and ask: "This will open 50 firms, 212 to 262 of 500. Go ahead?" Never pull full records for firms the person has not chosen.
+
 ## Before the first run
 
 - If email and calendar are not connected, say once: "Connecting your email and calendar to this AI lets Way In find people you already know at these firms. It runs on your side; YedaBase never sees your mail." Proceed with what is available.
@@ -44,21 +46,23 @@ For each decision-maker (`get_person`): if the client says they are a 1st-degree
 5. Names you type, guided by hand: per decision-maker, the profile URL and one line: "open the profile; if it shows mutual connections, click that line; type back the names you're considering." The skill ranks the names and writes them to the note. No screenshots, no pasted pages.
 6. Public co-appearances via the client's web search, 3 searches per decision-maker: the decision-maker and the client, or people in the client's lists, on the same panel, event or podcast.
 
+A Latest decision-maker change in the last 6 months is said plainly: the person is new in the role, and a path through the previous person may be stale.
+
 ### 3. Mutual connections, by size
 - Names come only from what the client typed or what `match_connections.py` matched from their export. The agent never reads a LinkedIn page.
 - Up to 15 names: list them, each with current title and company, the profile URL when the export has it, and a "why them" line.
 - More than 15: do not list them all. Show only the ranked top 10.
-- Ranking: covers several firms (a connector linked to decision-makers at three shortlisted firms ranks first; run the list in one batch and dedupe connectors across firms, leading with "these 5 people connect you to 8 of your 10 firms"); already in your mail or calendar in the last 12 months, or a meeting coming up ("you have a call with Dana on Thursday; ask her then"); same world (investing, your sector, a firm in your lists); asked before (flagged from the notes, not hidden).
+- Ranking: covers several firms (a connector linked to decision-makers at three shortlisted firms ranks first; run the list in one batch and dedupe connectors across firms, leading with "these 5 people connect you to 8 of your 10 firms"); already in your mail or calendar in the last 12 months, or a meeting coming up ("you have a call with Dana on Thursday; ask her then"); same world (investing, your sector, a firm in your lists); asked before (marked from the notes, not hidden).
 - Every name shown says where it came from ("you named", "your Connections export"); the client clicks the profile URL when they don't remember who someone is.
 
 ### 4. Direct paths from the record
-Submission form; verified decision-maker email; firm inbox; upcoming event; public-voice hook. Contacts-restricted countries: intro or form only.
+Submission form; verified decision-maker email; firm inbox; an office of the firm in the client's city or country (Other offices); upcoming event; public-voice hook. Contacts-restricted countries: intro or form only.
 
 ### 5. Events
 From the `events` note and the record: if the client is attending or considering an event the firm attends or speaks at, "meet at <event>" is a path scored just under a warm intro; a speaking slot raises it. Shown with the date and the firm's role.
 
 ### 6. The intro map
-One table per firm, one row per possible path: decision-maker; connector (name, profile URL when known, how linked: mailed / met / mutual / same event / co-investor / super connector); strength; why. Several connectors to one decision-maker and connectors to different decision-makers all appear; nothing is collapsed. Each row carries the decision-maker's profile URL.
+One table per firm, one row per possible path: decision-maker; connector (name, profile URL when known, how linked: mailed / met / mutual / same event / co-investor / super connector); strength; why. When the client's company or asset is in a country the firm states it invests in (Countries invested in), the "why" says so with the source link from `value_sources`. Several connectors to one decision-maker and connectors to different decision-makers all appear; nothing is collapsed. Each row carries the decision-maker's profile URL.
 
 ### 7. Choose
 The client ticks the connectors they would actually ask (checkbox form where supported; numbered list elsewhere). Then score every direct path 1 to 5 on likelihood and effort with the reason. A ticked warm path always ranks above any direct path.
@@ -73,7 +77,7 @@ First move; backup; sequence ("intro via Dana; if no reply in 7 days, the submis
 
 The client exports their own connections: LinkedIn > Settings > Data privacy > Get a copy of your data > Connections. LinkedIn emails a link to `Connections.csv`; the client saves it in their YedaBase folder. Say once: "Your file stays on your machine; YedaBase never sees it."
 
-1. Write `YedaBase/Outreach/firms.json` from `get_investor` and `get_person`, one object per firm in this run: `[{"firm": "JJ Family Office", "domain": "jjfo.com", "decision_makers": ["John Johnson", "Dana Lee"]}]`.
+1. State the cost before the pulls ("This will open N firms, U to U+N of 500. Go ahead?"; firms already opened this month cost nothing). Then write `YedaBase/Outreach/firms.json` from `get_investor` and `get_person`, one object per firm in this run: `[{"firm": "JJ Family Office", "domain": "jjfo.com", "decision_makers": ["John Johnson", "Dana Lee"]}]`.
 2. Save the script below as `YedaBase/Outreach/match_connections.py` (standard library only, Python 3.8 or later).
 3. Run `python match_connections.py Connections.csv firms.json matches.csv` with the paths in the client's folder. Show the summary it prints, then the matches.
 
@@ -200,4 +204,4 @@ Nothing automatic. The firm note is shared, so a teammate running Way In on the 
 If a connector was ticked: "Want a reminder in three weeks to update <name>?" Only on yes does it become a Pipeline item.
 
 ## Rules
-Max 10 firms per run. The agent never opens LinkedIn, reads a profile or a message there, or sends anything there; mutual connections come only from names the client types or their own Connections export, read on their side. Restricted countries get intro or form only. Never "you might know someone". The same connector is not proposed for an ask twice in one week (check the notes).
+Max 10 firms per run. The agent never opens LinkedIn, reads a profile or a message there, or sends anything there; mutual connections come only from names the client types or their own Connections export, read on their side. Restricted countries get intro or form only. Never "you might know someone". The same connector is not proposed for an ask twice in one week (check the notes). A blank on a record field means "not stated", never "no". A cause in a record says what the firm gives to. Never state or infer anyone's religion from it.
