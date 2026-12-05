@@ -115,7 +115,7 @@ A copy enriched before 29.11.2026 lacks the newer data points (where firms inves
 
 ## Preview
 
-Match & Enrich does not run on a preview grant, in any part. The agent explains it (what it matches, what it enriches, the clean copy on request, the privacy rule) and gives the closing line: "Full access: https://yedabase.com/plans. Or talk to Tzakhi, founder of YedaBase, to learn more: https://calendly.com/yedabase/20min".
+Match & Enrich does not run on a preview grant, in any part. The agent explains what the playbook would do (what it matches, what it enriches, the clean copy on request, the privacy rule) and stops there. No closing line. A limit or a locked record is stated as a fact with "Plan details: https://yedabase.com/plans", and nothing else about plans.
 
 ## Two scenarios
 

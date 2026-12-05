@@ -1,6 +1,6 @@
 ---
 name: yb-reach-out
-description: "Reach Out. Messages and follow-ups in your voice. Use when a YedaBase client wants a message written to an investor, a connector or a form: cold email, LinkedIn DM, intro ask, forwardable blurb, submission-form text, event meeting request, a three-touch sequence, or a reply to an investor's answer (yes, send more, not now, talk to my colleague). Writes from About us and the research and Way In notes, in the client's voice or YedaBase style; creates drafts in their mailbox; sends email from their own mailbox only on a yes per message; LinkedIn messages are drafted for them to send by hand. Triggers: \"write to\", \"draft the intro ask\", \"sequence for my shortlist\", \"they replied, what do I say\"."
+description: "Reach Out. Messages and follow-ups in your voice. Use when a YedaBase client wants a message written to an investor, a connector or a form: cold email, LinkedIn DM, intro ask, forwardable blurb, submission-form text, event meeting request, a three-touch sequence, or a reply to an investor's answer (yes, send more, not now, talk to my colleague). Writes from About us and the research and Way In notes, in the client's voice or YedaBase style; creates drafts in their mailbox; sends email from their own mailbox only on a yes per message; LinkedIn messages are drafted for them to send by hand. Cold email drafts carry a one-line opt-out by default. Triggers: \"write to\", \"draft the intro ask\", \"sequence for my shortlist\", \"they replied, what do I say\"."
 ---
 
 # Reach Out
@@ -43,6 +43,13 @@ The chosen path and connector (Way In note), the research note, `about-us`, `voi
 - One hook, sourced from the research or Way In note; the source stays out of the message.
 - No flattery; no "I hope this finds you well"; no claims about the firm the record does not make.
 
+## Opt-outs
+- Every cold email draft (a first message to someone the client has no relationship with, and each cold email in a sequence) ends with one plain sentence that gives the reader an easy way out, written in the client's voice, as the last line before the signature. Default: "If this is not relevant, just say so and I will not write again." The client may reword or delete it; the agent includes it by default and never argues.
+- Not added to: replies to an investor who has answered, intro asks to a connector, forwardable blurbs, submission-form text.
+- Before drafting to a person, read the firm notes and lists (`my_notes`, `my_lists`). If anything records that the person or firm passed or asked not to be contacted, do not draft; say why in one line.
+- When a reply asks to stop, show the note and, once the client approves it, save it on the firm: `add_note` `[YB] reach-out | <YYYY-MM-DD> | status=passed | next= | due= | owner=<me> | path=<path> | asked not to be contacted <YYYY-MM-DD>`. Drop the remaining messages of the sequence.
+- Once per session, in one line: "You are the sender and stay responsible for the anti-spam rules that apply to you."
+
 ## Message types, one per path
 intro ask to a connector (shorter, warmer, with the forwardable blurb attached); forwardable blurb (written for the connector to send as their own words); direct email to a decision-maker; LinkedIn DM (drafted in a copy box; you send it yourself); submission-form text (as the form allows); event meeting request ("I'll be at <event> in November; worth 15 minutes there?"); firm-inbox note; follow-ups.
 
@@ -50,7 +57,7 @@ intro ask to a connector (shorter, warmer, with the forwardable blurb attached);
 1. Confirm path, recipient and goal in one line.
 2. Draft: subject (email only), the hook, the ask, the sign-off. Length by type.
 3. Sequence when asked: touch 1; touch 2 at +5 days; touch 3 at +7 days, each on a different hook, the last one closing the loop politely. Event follow-up after the event references it.
-4. Review pass before showing: nothing the research does not support; nothing about the firm the record does not say; contacts-restricted firms get form or intro ask only; no two messages to the same person on the same hook; the same connector is not asked twice in a week (check the notes).
+4. Review pass before showing: nothing to anyone recorded as having passed or asked not to be contacted; every cold email ends with the opt-out line (see Opt-outs); nothing the research does not support; nothing about the firm the record does not say; contacts-restricted firms get form or intro ask only; no two messages to the same person on the same hook; the same connector is not asked twice in a week (check the notes).
 5. Write: `add_note` `[YB] reach-out | <date> | status=touch1-drafted | next=send touch 1 | due=<date> | owner=<me> | path=<path> | touch 2 due <date+5>, touch 3 due <date+12>`. Save the drafts to `YedaBase/Outreach/<firm> messages <date>.md`.
 
 ## Delivery, each on a yes per message
@@ -63,15 +70,16 @@ Before the first send of the day, state the cap once: "I send up to 15 emails a 
 After a send, update the note status to touchN-sent with the date.
 
 ## Campaign hand-off (lists, not single firms)
-When the client wants volume or asks for it: export the sequence as `YedaBase/Outreach/<list> campaign <date>.csv` with email, first name, last name, firm, the chosen hook, touch 1, touch 2, touch 3, send plan, in a shape Instantly, Lemlist or Smartlead import. If the client's own sending tool is connected (for example an Instantly MCP), create the campaign as a draft with the client's approval; never activate it; the client owns domains, warmup and activation. Contacts-restricted firms and firms whose route is a form or intro are left out of the file and listed separately.
+When the client wants volume or asks for it: export the sequence as `YedaBase/Outreach/<list> campaign <date>.csv` with email, first name, last name, firm, the chosen hook, touch 1, touch 2, touch 3, send plan, in a shape Instantly, Lemlist or Smartlead import. If the client's own sending tool is connected (for example an Instantly MCP), create the campaign as a draft with the client's approval; never activate it; the client owns domains, warmup and activation. Contacts-restricted firms and firms whose route is a form or intro are left out of the file and listed separately. Anyone recorded as having asked not to be contacted is left out of the file.
 
 ## After they reply
 The client pastes the reply, or Pipeline surfaces it from a connected inbox when asked.
 - "Yes, let's talk": three slots from their calendar in the recipient's time zone (or the booking link if no calendar); draft the reply; on approval create the invite with the video link and the preferred meeting length. Note: status=meeting-booked.
 - "Send me more": the follow-up with the deck or data-room link and the three bullets; draft on approval. Note: next=await reply, due=+7.
 - "Not now": polite close; note status=not-now with a revisit date the client picks; Pipeline reminds them only because the date was set.
+- "Please stop" or "don't contact me again": no reply draft unless the client asks for one; the note and the dropped sequence as in Opt-outs.
 - "Talk to my colleague X": `get_person` if X is in YedaBase, otherwise a new recipient; the thread continues with the same hook and ask.
 Every email send or invite needs the client's yes for that one; LinkedIn replies are drafted for the client to send by hand.
 
 ## Rules
-Sends email from the client's own mailbox only on a yes per message, inside the daily cap of 15 emails; LinkedIn messages are drafted for the client to send by hand, and the agent never opens LinkedIn; never activates a campaign. One hook per message. A hook may use a country, an investment approach, a real estate role or a property type only as the firm states it on its own site (the record's source link); the source stays out of the message. A cause is never a hook unless the client asks for it. No invented familiarity ("great to see you at…" only when the research says they were there). Restricted countries: form or intro ask only. Booking link, deck link, signature, time zone, meeting length and video link come from About us; ask once if missing. A cause in a record says what the firm gives to. Never state or infer anyone's religion from it.
+Sends email from the client's own mailbox only on a yes per message, inside the daily cap of 15 emails; LinkedIn messages are drafted for the client to send by hand, and the agent never opens LinkedIn; never activates a campaign. Cold emails end with the one-line opt-out by default; nothing is drafted to anyone recorded as having asked not to be contacted. One hook per message. A hook may use a country, an investment approach, a real estate role or a property type only as the firm states it on its own site (the record's source link); the source stays out of the message. A cause is never a hook unless the client asks for it. No invented familiarity ("great to see you at…" only when the research says they were there). Restricted countries: form or intro ask only. Booking link, deck link, signature, time zone, meeting length and video link come from About us; ask once if missing. A cause in a record says what the firm gives to. Never state or infer anyone's religion from it.

@@ -1,8 +1,8 @@
 {
   "name": "yedabase",
   "displayName": "YedaBase",
-  "version": "1.1.0",
-  "description": "Investor research and outreach on 15,000+ family offices, VCs, funds of funds, permanent-capital firms and RIAs through the YedaBase MCP. Seven playbooks (Start, Match & Enrich, Investor Shortlist, Investor Research, Way In, Reach Out, Pipeline) run in your own Claude, and you approve every action.",
+  "version": "1.1.1",
+  "description": "Investor research and outreach on 15,000+ family offices, VCs, funds of funds, permanent-capital firms and RIAs through the YedaBase MCP. Seven playbooks (Start, Match & Enrich, Investor Shortlist, Investor Research, Way In, Reach Out, Pipeline) run in your own Claude, and you approve every action. Data from firms' own websites, public filings and public professional profiles, held on legitimate interest; removal: yedabase.com/remove-my-data.",
   "author": {
     "name": "YedaBase",
     "email": "t@yedabase.com",

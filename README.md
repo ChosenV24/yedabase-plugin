@@ -4,6 +4,13 @@
 
 YedaBase is an investor database of family offices, venture capital firms, funds of funds, permanent-capital firms, RIAs and institutional LPs (pensions, endowments, foundations, insurers, sovereign funds), each record checked by people, with decision-makers, routes in and recent activity. This plugin connects Claude to the YedaBase MCP server and adds the YedaBase Agent: a router skill and seven playbooks that help you find the right investors for a raise, fund or deal, research them, find a warm way in and write the messages, all in your own Claude.
 
+## Data, legal basis and removal
+
+- Sources: YedaBase records come from each firm's own website, public filings (such as SEC filings and company registers) and public professional profiles.
+- Legal basis: legitimate interest, ours and our customers', in business-to-business contact.
+- Removal: a listed person can ask for a correction or removal at https://yedabase.com/remove-my-data or by email to privacy@yedabase.com. Requests are answered within 30 days.
+- Privacy policy: https://yedabase.com/privacy
+
 ## What is inside
 
 | Part | What it does |
@@ -51,6 +58,14 @@ YedaBase enriches your data. Your data never enriches YedaBase. Everything the a
 - **Full access:** every record and its contacts, the seven playbooks, lists, notes and exports.
 
 Plan details: https://yedabase.com/plans
+
+## Plan links in results
+
+On the free preview, locked records and limit messages include a link to the plan details page (https://yedabase.com/plans). The agent adds no other promotion of YedaBase plans or services.
+
+## Outreach and opt-outs
+
+Reach Out writes drafts only; nothing is sent without your approval per message. Cold email drafts end with a one-line opt-out by default, and the agent does not draft to anyone recorded as having asked not to be contacted. You are the sender and remain responsible for the anti-spam rules that apply to you.
 
 ## Requirements
 

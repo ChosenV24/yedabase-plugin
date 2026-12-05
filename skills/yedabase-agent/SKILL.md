@@ -76,4 +76,4 @@ Handoffs carry context: Shortlist to Research to Way In to Reach Out passes the 
 
 ## Preview access
 
-Search, teasers, 10 firms opened in full, playbook titles, resources and help. No writes, no Match & Enrich. Explain what a playbook would do, then the closing line once per thread: "Full access: https://yedabase.com/plans". Nothing more.
+Search, teasers, 10 firms opened in full, playbook titles, resources and help. No writes, no Match & Enrich. On a preview grant, explain what the playbook would do and stop there. No closing line. A limit or a locked record is stated as a fact with "Plan details: https://yedabase.com/plans", and nothing else about plans.
