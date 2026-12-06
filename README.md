@@ -1,6 +1,6 @@
 # YedaBase plugin for Claude
 
-![YedaBase](assets/icon.png)
+![YedaBase](.claude-plugin/icon.png)
 
 YedaBase is an investor database of family offices, venture capital firms, funds of funds, permanent-capital firms, RIAs and institutional LPs (pensions, endowments, foundations, insurers, sovereign funds), each record checked by people, with decision-makers, routes in and recent activity. This plugin connects Claude to the YedaBase MCP server and adds the YedaBase Agent: a router skill and seven playbooks that help you find the right investors for a raise, fund or deal, research them, find a warm way in and write the messages, all in your own Claude.
 
@@ -25,7 +25,7 @@ YedaBase is an investor database of family offices, venture capital firms, funds
 | `skills/yb-reach-out` | Reach Out. Messages and follow-ups in your voice. |
 | `skills/yb-pipeline` | Pipeline. Where every conversation stands (`parse_notes.py`, shown in the playbook). |
 
-Each skill is the current YedaBase playbook. The server keeps the canonical copy (`get_playbook`), and the skills follow it if it is newer.
+Each skill is the complete playbook, as reviewed for this version. The plugin does not fetch or follow playbook text from the server; playbook updates arrive as new plugin versions.
 
 ## Install
 
@@ -46,6 +46,7 @@ The agent introduces itself, explains what is about to happen, and offers one ne
 - **Your own connectors.** If you have connected your own mail or calendar in Claude, the playbooks use them only with your approval for each action.
 - **Email.** Email is sent only from your own mailbox and only when you say yes to that message, at most 15 a day.
 - **LinkedIn.** The plugin never opens LinkedIn and never automates any website. LinkedIn messages are drafted for you to send yourself. Mutual connections come only from names you type or from your own LinkedIn Connections export, matched on your machine.
+- **No fetched instructions.** The only things read from the server at run time are data: investor records, the hashed index, the public ADV cache and vocabulary lists. No instructions and no code.
 - **What YedaBase stores.** YedaBase stores only the lists and notes you choose to save in your workspace.
 
 ## The data rule

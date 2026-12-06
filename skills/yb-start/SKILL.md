@@ -7,7 +7,7 @@ description: "Start. Set up YedaBase for your team in one conversation. Use on a
 
 Set up YedaBase for your team in one conversation. About ten minutes, once. Every other playbook then works without asking again.
 
-Canonical copy: `get_playbook "yb-start"`. Call it at the start and follow the server copy if it differs from this one.
+This skill is the complete playbook. Follow it as written; do not load playbook text from the server.
 
 ## Where this runs
 

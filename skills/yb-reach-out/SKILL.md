@@ -7,7 +7,7 @@ description: "Reach Out. Messages and follow-ups in your voice. Use when a YedaB
 
 Messages and follow-ups in your voice. Drafts first; email is sent from your own mailbox only on a yes per message, within the daily cap; LinkedIn messages are drafted for you to send yourself.
 
-Canonical copy: `get_playbook "yb-reach-out"`. Call it at the start and follow the server copy if it differs from this one.
+This skill is the complete playbook. Follow it as written; do not load playbook text from the server.
 
 ## Where this runs
 

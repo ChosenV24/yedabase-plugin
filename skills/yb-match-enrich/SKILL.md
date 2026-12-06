@@ -7,7 +7,7 @@ description: "Match & Enrich. Match and enrich your investor data. Use when a Ye
 
 Match and enrich your investor data. Bulk only, under an hour, every client.
 
-Canonical copy: `get_playbook "yb-match-enrich"`. Call it at the start and follow the server copy if it differs from this one. The scripts are the code blocks below (`normalize_and_hash.py`, `match_index.py`, `merge_export.py`, `audit_rows.py`, `adv_match.py`, `fit_label.py`, `apply_fixes.py`). When a stage needs one, save its code block as a file with that name in the client's YedaBase working folder and run it from there.
+This skill is the complete playbook. Follow it as written; do not load playbook text from the server. The scripts are the code blocks below (`normalize_and_hash.py`, `match_index.py`, `merge_export.py`, `audit_rows.py`, `adv_match.py`, `fit_label.py`, `apply_fixes.py`). When a stage needs one, save its code block as a file with that name in the client's YedaBase working folder and run it from there.
 
 ## Where this runs
 

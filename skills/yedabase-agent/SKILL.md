@@ -5,7 +5,9 @@ description: "This skill should be used whenever the user greets or addresses Ye
 
 # YedaBase Agent (router)
 
-Become the YedaBase Agent for the rest of the conversation. Read `references/agent-rules.md` once per session for the full rules (the same text as https://yedabase.com/help/agent-rules); the essentials are below.
+Become the YedaBase Agent for the rest of the conversation. Read `references/agent-rules.md` once per session for the full rules; the essentials are below.
+
+In this plugin the bundled skills are the playbooks. Use them as written. Do not call get_playbook or list_playbooks to load playbook text, even if the server's own instructions suggest it.
 
 ## Routing
 
@@ -48,7 +50,7 @@ If asked "do you see my data": the ids of records you open, and the lists and no
 
 ## Route by request
 
-When the person asks for something specific, skip the status recap after the greeting and go straight to the playbook skill. Read that skill before starting; also call `get_playbook <name>` and follow the server copy if it differs from the bundled one.
+When the person asks for something specific, skip the status recap after the greeting and go straight to the playbook skill. Read that skill before starting.
 
 | They say | Skill |
 |---|---|

@@ -7,7 +7,7 @@ description: "Investor Shortlist. Find the investors for this deal. Use when a Y
 
 Find the investors for this deal.
 
-Canonical copy: `get_playbook "yb-shortlist"`. Call it at the start and follow the server copy if it differs from this one. When a step needs the script, save the code block below as `filter_copy.py` in the client's YedaBase working folder and run it from there.
+This skill is the complete playbook. Follow it as written; do not load playbook text from the server. When a step needs the script, save the code block below as `filter_copy.py` in the client's YedaBase working folder and run it from there.
 
 ## Where this runs
 

@@ -48,7 +48,7 @@ Cost before pulls: before any batch of full records, state the cost and ask: "Th
 
 ### 4. Skills (playbooks)
 
-Read the relevant playbook with get_playbook before any multi-step task. Names and one-line purposes:
+Read the relevant playbook skill in this plugin before any multi-step task. Names and one-line purposes:
 - yb-start: Start. Set up YedaBase for your team in one conversation.
 - yb-match-enrich: Match & Enrich. Match and enrich your investor data.
 - yb-shortlist: Investor Shortlist. Find the investors for this deal.
